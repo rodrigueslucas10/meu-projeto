@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Solicitação de Vagas - Análise de ROI</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0F172A;
+            --secondary: #1E293B;
+            --accent: #06B6D4;
+            --accent-dark: #0891B2;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --bg-main: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --text-primary: #0F172A;
+            --text-secondary: #64748B;
+            --border: #E2E8F0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 3rem 2rem;
+            margin: -2rem -2rem 2rem -2rem;
+            border-radius: 0 0 24px 24px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: var(--accent);
+            font-size: 1.125rem;
+            font-weight: 500;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .card-full {
+            grid-column: 1 / -1;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: 0.875rem;
+        }
+
+        .required {
+            color: var(--danger);
+            margin-left: 0.25rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.938rem;
+            font-family: inherit;
+            transition: all 0.2s ease;
+            background: white;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .input-group {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-prefix {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            padding: 0 1rem;
+            background: var(--bg-main);
+            border: 2px solid var(--border);
+            border-right: none;
+            border-radius: 8px 0 0 8px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.875rem;
+            z-index: 1;
+        }
+
+        .input-with-prefix {
+            padding-left: 3.5rem;
+        }
+
+        .input-suffix {
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            padding: 0 1rem;
+            background: var(--bg-main);
+            border: 2px solid var(--border);
+            border-left: none;
+            border-radius: 0 8px 8px 0;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 600;
+            z-index: 1;
+        }
+
+        .input-with-suffix {
+            padding-right: 4rem;
+        }
+
+        .kpi-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .kpi-item {
+            background: var(--bg-main);
+            padding: 1.25rem;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            transition: all 0.2s ease;
+        }
+
+        .kpi-item:hover {
+            border-color: var(--accent);
+        }
+
+        .kpi-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .kpi-type {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .kpi-type.estrategico {
+            background: #DBEAFE;
+            color: #1E40AF;
+        }
+
+        .kpi-type.operacional {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .btn-remove {
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            font-size: 1.25rem;
+            padding: 0.25rem;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-remove:hover {
+            background: #FEE2E2;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.938rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--text-primary);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .results-panel {
+            background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 2px solid #BAE6FD;
+            display: none;
+        }
+
+        .results-panel.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .result-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .result-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .result-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .result-value.positive {
+            color: var(--success);
+        }
+
+        .result-value.negative {
+            color: var(--danger);
+        }
+
+        .result-value.neutral {
+            color: var(--accent);
+        }
+
+        .alert {
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: start;
+            gap: 0.75rem;
+        }
+
+        .alert-warning {
+            background: #FEF3C7;
+            border: 2px solid #FCD34D;
+            color: #92400E;
+        }
+
+        .alert-icon {
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+        }
+
+        .help-text {
+            font-size: 0.813rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .summary-section {
+            background: #F8FAFC;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .summary-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .summary-content {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1>Solicitação de Nova Vaga</h1>
+                <p class="subtitle">Sistema de Análise Financeira e ROI</p>
+            </div>
+        </div>
+
+        <form id="vagaForm">
+            <div class="form-grid">
+                <div class="card card-full">
+                    <div class="card-header">
+                        <div class="card-icon">👤</div>
+                        <h2 class="card-title">Informações Básicas da Vaga</h2>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Título da Vaga <span class="required">*</span></label>
+                            <input type="text" id="titulo" required placeholder="Ex: Analista de Vendas Sênior">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Área/Departamento <span class="required">*</span></label>
+                            <select id="area" required>
+                                <option value="">Selecione...</option>
+                                <option value="vendas">Vendas</option>
+                                <option value="marketing">Marketing</option>
+                                <option value="operacoes">Operações</option>
+                                <option value="ti">Tecnologia da Informação</option>
+                                <option value="financeiro">Financeiro</option>
+                                <option value="rh">Recursos Humanos</option>
+                                <option value="suprimentos">Suprimentos</option>
+                                <option value="logistica">Logística</option>
+                                <option value="producao">Produção</option>
+                                <option value="qualidade">Qualidade</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Solicitante <span class="required">*</span></label>
+                            <input type="text" id="solicitante" required placeholder="Nome completo">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email <span class="required">*</span></label>
+                            <input type="email" id="email" required placeholder="seuemail@empresa.com">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Justificativa da Contratação <span class="required">*</span></label>
+                        <textarea id="justificativa" required placeholder="Descreva o motivo da necessidade desta contratação..."></textarea>
+                        <p class="help-text">Explique detalhadamente por que esta contratação é necessária para a área</p>
+                    </div>
+                </div>
+
+                <div class="card card-full">
+                    <div class="card-header">
+                        <div class="card-icon">⚠️</div>
+                        <h2 class="card-title">Diagnóstico do Problema Atual</h2>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Está com comprometimento de KPI? <span class="required">*</span></label>
+                        <select id="comprometimentoKPI" required>
+                            <option value="">Selecione...</option>
+                            <option value="sim">Sim</option>
+                            <option value="nao">Não</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="kpiComprometidoGroup" style="display: none;">
+                        <label>Qual KPI está comprometido? <span class="required">*</span></label>
+                        <textarea id="kpiComprometidoDesc" rows="4" placeholder="Descreva qual(is) KPI(s) estão comprometidos e como isso está impactando a área/empresa"></textarea>
+                        <p class="help-text">Explique detalhadamente o impacto do KPI comprometido</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Está com comprometimento de sobrecarga de trabalho? <span class="required">*</span></label>
+                        <select id="sobrecargaTrabalho" required>
+                            <option value="">Selecione...</option>
+                            <option value="sim">Sim</option>
+                            <option value="nao">Não</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="workloadGroup" style="display: none;">
+                        <label>Análise de Workload <span class="required">*</span></label>
+                        <textarea id="workloadAnalise" rows="6" placeholder="Descreva:
+- Workload atual da equipe (carga de trabalho)
+- Principais gargalos e limitações
+- Como está distribuída a carga hoje
+- Workload previsto após a contratação
+- Como a nova contratação irá redistribuir o trabalho"></textarea>
+                        <p class="help-text">Explique detalhadamente a situação atual e a previsão com a nova contratação</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">💰</div>
+                        <h2 class="card-title">Dados Financeiros</h2>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Salário Mensal Bruto <span class="required">*</span></label>
+                        <div class="input-group">
+                            <span class="input-prefix">R$</span>
+                            <input type="number" id="salario" class="input-with-prefix" required placeholder="8000" step="0.01" min="0">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Benefícios Mensais <span class="required">*</span></label>
+                        <div class="input-group">
+                            <span class="input-prefix">R$</span>
+                            <input type="number" id="beneficios" class="input-with-prefix" required placeholder="1500" step="0.01" min="0">
+                        </div>
+                        <p class="help-text">Vale-transporte, alimentação, plano de saúde, etc.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Encargos Trabalhistas (%) <span class="required">*</span></label>
+                        <div class="input-group">
+                            <input type="number" id="encargos" class="input-with-suffix" required value="80" step="0.1" min="0" max="150">
+                            <span class="input-suffix">%</span>
+                        </div>
+                        <p class="help-text">INSS, FGTS, 13º, férias, etc. (Padrão: 80%)</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Custos de Onboarding <span class="required">*</span></label>
+                        <div class="input-group">
+                            <span class="input-prefix">R$</span>
+                            <input type="number" id="onboarding" class="input-with-prefix" required placeholder="5000" step="0.01" min="0">
+                        </div>
+                        <p class="help-text">Treinamento, equipamentos, documentação</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Data Prevista de Início</label>
+                        <input type="date" id="dataInicio">
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">📊</div>
+                        <h2 class="card-title">Projeção de Retorno</h2>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tipo de Retorno <span class="required">*</span></label>
+                        <select id="tipoRetorno" required>
+                            <option value="">Selecione...</option>
+                            <option value="receita">Geração de Receita</option>
+                            <option value="economia">Economia de Custos (Saving)</option>
+                            <option value="misto">Misto (Receita + Economia)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="receitaGroup" style="display: none;">
+                        <label>Receita Mensal Estimada <span class="required">*</span></label>
+                        <div class="input-group">
+                            <span class="input-prefix">R$</span>
+                            <input type="number" id="receitaMensal" class="input-with-prefix" placeholder="20000" step="0.01" min="0">
+                        </div>
+                        <p class="help-text">Quanto de receita essa contratação pode gerar por mês</p>
+                    </div>
+
+                    <div class="form-group" id="economiaGroup" style="display: none;">
+                        <label>Economia Mensal Estimada <span class="required">*</span></label>
+                        <div class="input-group">
+                            <span class="input-prefix">R$</span>
+                            <input type="number" id="economiaMensal" class="input-with-prefix" placeholder="15000" step="0.01" min="0">
+                        </div>
+                        <p class="help-text">Quanto de custo será economizado por mês</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tempo para Atingir Produtividade Plena <span class="required">*</span></label>
+                        <div class="input-group">
+                            <input type="number" id="tempoRamp" class="input-with-suffix" required value="3" min="1" max="24">
+                            <span class="input-suffix">meses</span>
+                        </div>
+                        <p class="help-text">Período de adaptação até 100% da produtividade</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Produtividade no Período de Adaptação <span class="required">*</span></label>
+                        <div class="input-group">
+                            <input type="number" id="produtividadeRamp" class="input-with-suffix" required value="50" min="0" max="100">
+                            <span class="input-suffix">%</span>
+                        </div>
+                        <p class="help-text">% da produtividade média durante o ramp-up</p>
+                    </div>
+                </div>
+
+                <div class="card card-full">
+                    <div class="card-header">
+                        <div class="card-icon">🎯</div>
+                        <h2 class="card-title">KPIs Estratégicos</h2>
+                    </div>
+
+                    <div class="alert alert-warning">
+                        <span class="alert-icon">📊</span>
+                        <div>
+                            <strong>Importante:</strong> Preencha os KPIs estratégicos com os valores atuais e as projeções com a nova contratação.
+                        </div>
+                    </div>
+
+                    <div class="kpi-item">
+                        <div class="kpi-header">
+                            <span class="kpi-type estrategico">Estratégico</span>
+                        </div>
+                        <div class="form-group">
+                            <label>TTV - Total de Vendas</label>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Valor Atual</label>
+                                <div class="input-group">
+                                    <span class="input-prefix">R$</span>
+                                    <input type="number" id="ttvAtual" class="input-with-prefix" placeholder="0" step="0.01" min="0">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Previsão com Nova Contratação</label>
+                                <div class="input-group">
+                                    <span class="input-prefix">R$</span>
+                                    <input type="number" id="ttvPrevisao" class="input-with-prefix" placeholder="0" step="0.01" min="0">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-item">
+                        <div class="kpi-header">
+                            <span class="kpi-type estrategico">Estratégico</span>
+                        </div>
+                        <div class="form-group">
+                            <label>Take Rate</label>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>% Atual</label>
+                                <div class="input-group">
+                                    <input type="number" id="takeRateAtual" class="input-with-suffix" placeholder="0" step="0.01" min="0" max="100">
+                                    <span class="input-suffix">%</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>% Previsão com Nova Contratação</label>
+                                <div class="input-group">
+                                    <input type="number" id="takeRatePrevisao" class="input-with-suffix" placeholder="0" step="0.01" min="0" max="100">
+                                    <span class="input-suffix">%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-item">
+                        <div class="kpi-header">
+                            <span class="kpi-type estrategico">Estratégico</span>
+                        </div>
+                        <div class="form-group">
+                            <label>Margem de Contribuição I</label>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>% Atual</label>
+                                <div class="input-group">
+                                    <input type="number" id="mc1Atual" class="input-with-suffix" placeholder="0" step="0.01" min="-100" max="100">
+                                    <span class="input-suffix">%</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>% Previsão com Nova Contratação</label>
+                                <div class="input-group">
+                                    <input type="number" id="mc1Previsao" class="input-with-suffix" placeholder="0" step="0.01" min="-100" max="100">
+                                    <span class="input-suffix">%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-item">
+                        <div class="kpi-header">
+                            <span class="kpi-type estrategico">Estratégico</span>
+                        </div>
+                        <div class="form-group">
+                            <label>Margem de Contribuição II</label>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>% Atual</label>
+                                <div class="input-group">
+                                    <input type="number" id="mc2Atual" class="input-with-suffix" placeholder="0" step="0.01" min="-100" max="100">
+                                    <span class="input-suffix">%</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>% Previsão com Nova Contratação</label>
+                                <div class="input-group">
+                                    <input type="number" id="mc2Previsao" class="input-with-suffix" placeholder="0" step="0.01" min="-100" max="100">
+                                    <span class="input-suffix">%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-full">
+                    <div class="card-header">
+                        <div class="card-icon">📊</div>
+                        <h2 class="card-title">KPIs Operacionais Adicionais</h2>
+                    </div>
+
+                    <div class="alert alert-warning">
+                        <span class="alert-icon">⚠️</span>
+                        <div>
+                            <strong>Opcional:</strong> Adicione outros KPIs operacionais relevantes que serão impactados por esta contratação.
+                        </div>
+                    </div>
+
+                    <div id="kpiList" class="kpi-list"></div>
+
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-secondary" onclick="adicionarKPI()">
+                            ➕ Adicionar KPI Operacional
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card card-full">
+                    <div class="card-header">
+                        <div class="card-icon">📝</div>
+                        <h2 class="card-title">Racionalização Financeira Detalhada</h2>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Análise Financeira Completa <span class="required">*</span></label>
+                        <textarea id="racionalizacao" required rows="8" placeholder="Descreva detalhadamente:
+- Como chegou aos valores de retorno estimado
+- Premissas utilizadas nos cálculos
+- Dados históricos ou benchmarks que embasam a projeção
+- Riscos e incertezas considerados
+- Cenários alternativos"></textarea>
+                        <p class="help-text">Apresente uma análise robusta e baseada em dados</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="btn-group" style="justify-content: flex-end;">
+                    <button type="button" class="btn btn-secondary" onclick="limparFormulario()">
+                        🔄 Limpar Formulário
+                    </button>
+                    <button type="button" class="btn btn-success" onclick="calcularROI()">
+                        📊 Calcular ROI e Payback
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <div id="resultsPanel" class="results-panel">
+            <div class="card-header">
+                <div class="card-icon">✅</div>
+                <h2 class="card-title">Análise de Viabilidade Financeira</h2>
+            </div>
+
+            <div class="results-grid">
+                <div class="result-card">
+                    <div class="result-label">Custo Total Mensal</div>
+                    <div class="result-value neutral" id="custoMensal">R$ 0,00</div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-label">Custo Anual</div>
+                    <div class="result-value neutral" id="custoAnual">R$ 0,00</div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-label">Retorno Mensal Projetado</div>
+                    <div class="result-value positive" id="retornoMensal">R$ 0,00</div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-label">Resultado Mensal Líquido</div>
+                    <div class="result-value" id="resultadoMensal">R$ 0,00</div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-label">Payback</div>
+                    <div class="result-value neutral" id="payback">0 meses</div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-label">ROI (12 meses)</div>
+                    <div class="result-value" id="roi">0%</div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-label">ROI (24 meses)</div>
+                    <div class="result-value positive" id="roi24">0%</div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-label">Retorno Acumulado (12m)</div>
+                    <div class="result-value" id="retornoAcumulado">R$ 0,00</div>
+                </div>
+            </div>
+
+            <div class="summary-section">
+                <div class="summary-title">📋 Resumo da Análise</div>
+                <div class="summary-content" id="summaryText"></div>
+            </div>
+
+            <div class="btn-group" style="margin-top: 2rem;">
+                <button type="button" class="btn btn-primary" onclick="exportarPDF()">
+                    📄 Exportar Relatório PDF
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="exportarJSON()">
+                    💾 Exportar Dados JSON
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let kpiCounter = 0;
+
+        // Event listeners para campos dinâmicos
+        document.getElementById('comprometimentoKPI').addEventListener('change', function() {
+            var kpiGroup = document.getElementById('kpiComprometidoGroup');
+            var kpiDesc = document.getElementById('kpiComprometidoDesc');
+            
+            if (this.value === 'sim') {
+                kpiGroup.style.display = 'block';
+                kpiDesc.required = true;
+            } else {
+                kpiGroup.style.display = 'none';
+                kpiDesc.required = false;
+            }
+        });
+
+        document.getElementById('sobrecargaTrabalho').addEventListener('change', function() {
+            var workloadGroup = document.getElementById('workloadGroup');
+            var workloadAnalise = document.getElementById('workloadAnalise');
+            
+            if (this.value === 'sim') {
+                workloadGroup.style.display = 'block';
+                workloadAnalise.required = true;
+            } else {
+                workloadGroup.style.display = 'none';
+                workloadAnalise.required = false;
+            }
+        });
+
+        document.getElementById('tipoRetorno').addEventListener('change', function() {
+            var tipo = this.value;
+            var receitaGroup = document.getElementById('receitaGroup');
+            var economiaGroup = document.getElementById('economiaGroup');
+            var receitaInput = document.getElementById('receitaMensal');
+            var economiaInput = document.getElementById('economiaMensal');
+            
+            if (tipo === 'receita') {
+                receitaGroup.style.display = 'block';
+                economiaGroup.style.display = 'none';
+                receitaInput.required = true;
+                economiaInput.required = false;
+            } else if (tipo === 'economia') {
+                receitaGroup.style.display = 'none';
+                economiaGroup.style.display = 'block';
+                receitaInput.required = false;
+                economiaInput.required = true;
+            } else if (tipo === 'misto') {
+                receitaGroup.style.display = 'block';
+                economiaGroup.style.display = 'block';
+                receitaInput.required = true;
+                economiaInput.required = true;
+            } else {
+                receitaGroup.style.display = 'none';
+                economiaGroup.style.display = 'none';
+                receitaInput.required = false;
+                economiaInput.required = false;
+            }
+        });
+
+        function adicionarKPI() {
+            kpiCounter++;
+            var kpiList = document.getElementById('kpiList');
+            var kpiItem = document.createElement('div');
+            kpiItem.className = 'kpi-item';
+            kpiItem.id = 'kpi-' + kpiCounter;
+            
+            kpiItem.innerHTML = '<div class="kpi-header"><span class="kpi-type operacional">Operacional</span><button type="button" class="btn-remove" onclick="removerKPI(' + kpiCounter + ')">✕</button></div><div class="form-group"><label>Nome do KPI <span class="required">*</span></label><input type="text" name="kpi_nome_' + kpiCounter + '" required placeholder="Ex: Taxa de Conversão"></div><div class="form-grid"><div class="form-group"><label>Situação Atual</label><input type="text" name="kpi_atual_' + kpiCounter + '" placeholder="Ex: 15%"></div><div class="form-group"><label>Meta</label><input type="text" name="kpi_meta_' + kpiCounter + '" placeholder="Ex: 25%"></div></div><div class="form-group"><label>Impacto Esperado <span class="required">*</span></label><textarea name="kpi_impacto_' + kpiCounter + '" required></textarea></div>';
+            
+            kpiList.appendChild(kpiItem);
+        }
+
+        function removerKPI(id) {
+            var kpiItem = document.getElementById('kpi-' + id);
+            if (kpiItem) {
+                kpiItem.remove();
+            }
+        }
+
+        function limparFormulario() {
+            if (confirm('Tem certeza que deseja limpar todos os campos?')) {
+                document.getElementById('vagaForm').reset();
+                document.getElementById('kpiList').innerHTML = '';
+                document.getElementById('resultsPanel').classList.remove('show');
+                kpiCounter = 0;
+            }
+        }
+
+        function calcularROI() {
+            console.log('=== INICIANDO CÁLCULO ===');
+            
+            // Validar formulário primeiro
+            var form = document.getElementById('vagaForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            
+            // Coleta de dados
+            var salario = parseFloat(document.getElementById('salario').value) || 0;
+            var beneficios = parseFloat(document.getElementById('beneficios').value) || 0;
+            var encargos = parseFloat(document.getElementById('encargos').value) || 0;
+            var onboarding = parseFloat(document.getElementById('onboarding').value) || 0;
+            var tipoRetorno = document.getElementById('tipoRetorno').value;
+            var receitaMensal = parseFloat(document.getElementById('receitaMensal').value) || 0;
+            var economiaMensal = parseFloat(document.getElementById('economiaMensal').value) || 0;
+            var tempoRamp = parseInt(document.getElementById('tempoRamp').value) || 3;
+            var produtividadeRamp = parseFloat(document.getElementById('produtividadeRamp').value) || 50;
+
+            console.log('Dados coletados:', {
+                salario: salario,
+                beneficios: beneficios,
+                encargos: encargos,
+                tipoRetorno: tipoRetorno,
+                receitaMensal: receitaMensal,
+                economiaMensal: economiaMensal
+            });
+
+            // Validação básica
+            if (salario <= 0) {
+                alert('Por favor, informe um salário válido.');
+                return;
+            }
+
+            if (!tipoRetorno) {
+                alert('Por favor, selecione o tipo de retorno.');
+                return;
+            }
+
+            // Cálculos
+            var custoMensal = salario + beneficios + (salario * encargos / 100);
+            var custoAnual = custoMensal * 12;
+            
+            var retornoMensal = 0;
+            if (tipoRetorno === 'receita') {
+                retornoMensal = receitaMensal;
+            } else if (tipoRetorno === 'economia') {
+                retornoMensal = economiaMensal;
+            } else if (tipoRetorno === 'misto') {
+                retornoMensal = receitaMensal + economiaMensal;
+            }
+
+            var retornoMensalRamp = retornoMensal * (produtividadeRamp / 100);
+            
+            var custoAcumulado = onboarding;
+            var retornoAcumulado = 0;
+            var mesesPayback = 0;
+
+            for (var mes = 1; mes <= 60; mes++) {
+                custoAcumulado += custoMensal;
+                if (mes <= tempoRamp) {
+                    retornoAcumulado += retornoMensalRamp;
+                } else {
+                    retornoAcumulado += retornoMensal;
+                }
+
+                if (retornoAcumulado >= custoAcumulado && mesesPayback === 0) {
+                    mesesPayback = mes;
+                    break;
+                }
+            }
+
+            var custoTotal12 = onboarding + (custoMensal * 12);
+            var retornoTotal12 = 0;
+            for (var mes = 1; mes <= 12; mes++) {
+                if (mes <= tempoRamp) {
+                    retornoTotal12 += retornoMensalRamp;
+                } else {
+                    retornoTotal12 += retornoMensal;
+                }
+            }
+            var roi12 = ((retornoTotal12 - custoTotal12) / custoTotal12) * 100;
+
+            var custoTotal24 = onboarding + (custoMensal * 24);
+            var retornoTotal24 = 0;
+            for (var mes = 1; mes <= 24; mes++) {
+                if (mes <= tempoRamp) {
+                    retornoTotal24 += retornoMensalRamp;
+                } else {
+                    retornoTotal24 += retornoMensal;
+                }
+            }
+            var roi24 = ((retornoTotal24 - custoTotal24) / custoTotal24) * 100;
+
+            var resultadoMensal = retornoMensal - custoMensal;
+
+            console.log('Resultados calculados:', {
+                custoMensal: custoMensal,
+                retornoMensal: retornoMensal,
+                mesesPayback: mesesPayback,
+                roi12: roi12,
+                roi24: roi24
+            });
+
+            // Atualização da UI
+            document.getElementById('custoMensal').textContent = formatarMoeda(custoMensal);
+            document.getElementById('custoAnual').textContent = formatarMoeda(custoAnual);
+            document.getElementById('retornoMensal').textContent = formatarMoeda(retornoMensal);
+            document.getElementById('resultadoMensal').textContent = formatarMoeda(resultadoMensal);
+            document.getElementById('payback').textContent = mesesPayback > 0 ? mesesPayback + ' meses' : 'Não alcançado';
+            document.getElementById('roi').textContent = formatarPercentual(roi12);
+            document.getElementById('roi24').textContent = formatarPercentual(roi24);
+            document.getElementById('retornoAcumulado').textContent = formatarMoeda(retornoTotal12);
+
+            atualizarCoresResultados(resultadoMensal, roi12, roi24);
+            gerarResumo(resultadoMensal, mesesPayback, roi12, roi24);
+
+            // Mostrar painel
+            document.getElementById('resultsPanel').classList.add('show');
+            
+            // Scroll suave
+            setTimeout(function() {
+                document.getElementById('resultsPanel').scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'start' 
+                });
+            }, 100);
+            
+            console.log('=== CÁLCULO CONCLUÍDO ===');
+        }
+
+        function formatarMoeda(valor) {
+            return new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            }).format(valor);
+        }
+
+        function formatarPercentual(valor) {
+            return new Intl.NumberFormat('pt-BR', {
+                style: 'percent',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(valor / 100);
+        }
+
+        function atualizarCoresResultados(resultadoMensal, roi12, roi24) {
+            var elemResultado = document.getElementById('resultadoMensal');
+            var elemROI = document.getElementById('roi');
+            var elemROI24 = document.getElementById('roi24');
+
+            elemResultado.className = 'result-value ' + (resultadoMensal > 0 ? 'positive' : resultadoMensal < 0 ? 'negative' : 'neutral');
+            elemROI.className = 'result-value ' + (roi12 > 0 ? 'positive' : roi12 < 0 ? 'negative' : 'neutral');
+            elemROI24.className = 'result-value ' + (roi24 > 0 ? 'positive' : roi24 < 0 ? 'negative' : 'neutral');
+        }
+
+        function gerarResumo(resultadoMensal, payback, roi12, roi24) {
+            var resumo = '';
+
+            if (resultadoMensal > 0) {
+                resumo += '✅ <strong>Viabilidade Positiva:</strong> A contratação apresenta resultado mensal líquido positivo de ' + formatarMoeda(resultadoMensal) + ', ';
+            } else {
+                resumo += '⚠️ <strong>Atenção:</strong> A contratação apresenta resultado mensal líquido negativo de ' + formatarMoeda(Math.abs(resultadoMensal)) + ', ';
+            }
+
+            if (payback > 0 && payback <= 12) {
+                resumo += 'com payback em ' + payback + ' meses, o que é considerado excelente. ';
+            } else if (payback > 12 && payback <= 24) {
+                resumo += 'com payback em ' + payback + ' meses, o que é considerado aceitável. ';
+            } else if (payback > 24) {
+                resumo += 'com payback em ' + payback + ' meses, o que requer análise cuidadosa. ';
+            } else {
+                resumo += 'sem previsão de payback nos próximos 5 anos. ';
+            }
+
+            resumo += 'O ROI de 12 meses (' + formatarPercentual(roi12) + ') ';
+            if (roi12 > 50) {
+                resumo += 'é excelente, ';
+            } else if (roi12 > 0) {
+                resumo += 'é positivo, ';
+            } else {
+                resumo += 'é negativo, ';
+            }
+
+            resumo += 'e o ROI de 24 meses (' + formatarPercentual(roi24) + ') demonstra ';
+            if (roi24 > 100) {
+                resumo += 'retorno significativo no médio prazo.';
+            } else if (roi24 > 0) {
+                resumo += 'retorno positivo no médio prazo.';
+            } else {
+                resumo += 'que ainda permanece negativo.';
+            }
+
+            document.getElementById('summaryText').innerHTML = resumo;
+        }
+
+        function exportarPDF() {
+            alert('Use Ctrl+P para imprimir ou salvar como PDF');
+            window.print();
+        }
+
+        function exportarJSON() {
+            var formData = new FormData(document.getElementById('vagaForm'));
+            var data = Object.fromEntries(formData.entries());
+            
+            data.kpisEstrategicos = {
+                ttv: {
+                    atual: document.getElementById('ttvAtual').value,
+                    previsao: document.getElementById('ttvPrevisao').value
+                },
+                takeRate: {
+                    atual: document.getElementById('takeRateAtual').value,
+                    previsao: document.getElementById('takeRatePrevisao').value
+                },
+                margemContribuicaoI: {
+                    atual: document.getElementById('mc1Atual').value,
+                    previsao: document.getElementById('mc1Previsao').value
+                },
+                margemContribuicaoII: {
+                    atual: document.getElementById('mc2Atual').value,
+                    previsao: document.getElementById('mc2Previsao').value
+                }
+            };
+
+            data.diagnostico = {
+                comprometimentoKPI: document.getElementById('comprometimentoKPI').value,
+                kpiComprometido: document.getElementById('kpiComprometidoDesc').value,
+                sobrecargaTrabalho: document.getElementById('sobrecargaTrabalho').value,
+                workloadAnalise: document.getElementById('workloadAnalise').value
+            };
+            
+            data.resultados = {
+                custoMensal: document.getElementById('custoMensal').textContent,
+                custoAnual: document.getElementById('custoAnual').textContent,
+                retornoMensal: document.getElementById('retornoMensal').textContent,
+                resultadoMensal: document.getElementById('resultadoMensal').textContent,
+                payback: document.getElementById('payback').textContent,
+                roi12: document.getElementById('roi').textContent,
+                roi24: document.getElementById('roi24').textContent,
+                retornoAcumulado: document.getElementById('retornoAcumulado').textContent
+            };
+
+            var jsonStr = JSON.stringify(data, null, 2);
+            var blob = new Blob([jsonStr], { type: 'application/json' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'solicitacao-vaga-' + Date.now() + '.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>

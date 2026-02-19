@@ -1,0 +1,20 @@
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
+
+# Arquivos temporários
+*.tmp
+*.bak
+*.swp
+*~
+
+# Logs
+*.log
+
+# Arquivos de IDE
+.vscode/
+.idea/
+*.sublime-*
+
+# Node modules (caso adicione posteriormente)
+node_modules/
