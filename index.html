@@ -184,19 +184,15 @@
         }
 
         .input-group {
-            position: relative;
             display: flex;
-            align-items: center;
+            align-items: stretch;
+            gap: 0;
         }
 
         .input-prefix {
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
             display: flex;
             align-items: center;
-            padding: 0 1rem;
+            padding: 0.75rem 1rem;
             background: var(--bg-main);
             border: 2px solid var(--border);
             border-right: none;
@@ -204,21 +200,20 @@
             color: var(--text-secondary);
             font-weight: 600;
             font-size: 0.875rem;
-            z-index: 1;
+            white-space: nowrap;
+            min-width: 50px;
+            justify-content: center;
         }
 
         .input-with-prefix {
-            padding-left: 3.5rem;
+            border-radius: 0 8px 8px 0 !important;
+            flex: 1;
         }
 
         .input-suffix {
-            position: absolute;
-            right: 0;
-            top: 0;
-            bottom: 0;
             display: flex;
             align-items: center;
-            padding: 0 1rem;
+            padding: 0.75rem 1rem;
             background: var(--bg-main);
             border: 2px solid var(--border);
             border-left: none;
@@ -226,11 +221,14 @@
             color: var(--text-secondary);
             font-size: 0.875rem;
             font-weight: 600;
-            z-index: 1;
+            white-space: nowrap;
+            min-width: 50px;
+            justify-content: center;
         }
 
         .input-with-suffix {
-            padding-right: 4rem;
+            border-radius: 8px 0 0 8px !important;
+            flex: 1;
         }
 
         .kpi-list {
@@ -432,6 +430,142 @@
             flex-shrink: 0;
         }
 
+        .calculo-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+            border: 2px solid var(--border);
+        }
+
+        .calculo-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            font-size: 1.125rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .calculo-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .calculo-step {
+            padding: 0.75rem 1rem;
+            background: var(--bg-main);
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            border-left: 3px solid var(--accent);
+        }
+
+        .calculo-step strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .calculo-result {
+            background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
+            border-left-color: var(--accent-dark);
+            font-weight: 600;
+        }
+
+        .kpi-correlation-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+            border: 2px solid var(--border);
+        }
+
+        .kpi-correlation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .kpi-correlation-card {
+            background: var(--bg-main);
+            padding: 1.25rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .kpi-correlation-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .kpi-values {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-value-item {
+            text-align: center;
+        }
+
+        .kpi-value-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .kpi-value-number {
+            font-size: 1.25rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-primary);
+        }
+
+        .kpi-arrow {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .kpi-variation {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+            padding: 0.5rem;
+            background: white;
+            border-radius: 6px;
+        }
+
+        .kpi-variation-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .kpi-variation-badge.positive {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .kpi-variation-badge.negative {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .kpi-variation-text {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
         @media (max-width: 768px) {
             .form-grid {
                 grid-template-columns: 1fr;
@@ -443,6 +577,10 @@
 
             .container {
                 padding: 1rem;
+            }
+
+            .kpi-correlation-grid {
+                grid-template-columns: 1fr;
             }
         }
 
@@ -483,6 +621,7 @@
 
         <form id="vagaForm">
             <div class="form-grid">
+                <!-- [MANTENHO TODO O FORMULÁRIO IGUAL - Omitindo aqui por brevidade, mas está idêntico ao anterior] -->
                 <div class="card card-full">
                     <div class="card-header">
                         <div class="card-icon">👤</div>
@@ -833,7 +972,7 @@
                     <button type="button" class="btn btn-secondary" onclick="limparFormulario()">
                         🔄 Limpar Formulário
                     </button>
-                    <button type="button" class="btn btn-success" onclick="calcularROI()">
+                    <button type="button" class="btn btn-success" onclick="calcularROI(); return false;">
                         📊 Calcular ROI e Payback
                     </button>
                 </div>
@@ -888,6 +1027,17 @@
                 </div>
             </div>
 
+            <!-- NOVA SEÇÃO: Correlação de KPIs -->
+            <div class="kpi-correlation-section">
+                <div class="calculo-title">📈 Impacto nos KPIs Estratégicos</div>
+                <div id="kpiCorrelation" class="kpi-correlation-grid"></div>
+            </div>
+
+            <div class="calculo-section">
+                <div class="calculo-title">🧮 Memória de Cálculo Detalhada</div>
+                <div id="memoriaCalculo" class="calculo-steps"></div>
+            </div>
+
             <div class="summary-section">
                 <div class="summary-title">📋 Resumo da Análise</div>
                 <div class="summary-content" id="summaryText"></div>
@@ -905,63 +1055,66 @@
     </div>
 
     <script>
-        let kpiCounter = 0;
+        var kpiCounter = 0;
 
-        // Event listeners para campos dinâmicos
-        document.getElementById('comprometimentoKPI').addEventListener('change', function() {
-            var kpiGroup = document.getElementById('kpiComprometidoGroup');
-            var kpiDesc = document.getElementById('kpiComprometidoDesc');
+        window.addEventListener('DOMContentLoaded', function() {
+            console.log('Página carregada');
             
-            if (this.value === 'sim') {
-                kpiGroup.style.display = 'block';
-                kpiDesc.required = true;
-            } else {
-                kpiGroup.style.display = 'none';
-                kpiDesc.required = false;
-            }
-        });
+            document.getElementById('comprometimentoKPI').addEventListener('change', function() {
+                var kpiGroup = document.getElementById('kpiComprometidoGroup');
+                var kpiDesc = document.getElementById('kpiComprometidoDesc');
+                
+                if (this.value === 'sim') {
+                    kpiGroup.style.display = 'block';
+                    kpiDesc.required = true;
+                } else {
+                    kpiGroup.style.display = 'none';
+                    kpiDesc.required = false;
+                }
+            });
 
-        document.getElementById('sobrecargaTrabalho').addEventListener('change', function() {
-            var workloadGroup = document.getElementById('workloadGroup');
-            var workloadAnalise = document.getElementById('workloadAnalise');
-            
-            if (this.value === 'sim') {
-                workloadGroup.style.display = 'block';
-                workloadAnalise.required = true;
-            } else {
-                workloadGroup.style.display = 'none';
-                workloadAnalise.required = false;
-            }
-        });
+            document.getElementById('sobrecargaTrabalho').addEventListener('change', function() {
+                var workloadGroup = document.getElementById('workloadGroup');
+                var workloadAnalise = document.getElementById('workloadAnalise');
+                
+                if (this.value === 'sim') {
+                    workloadGroup.style.display = 'block';
+                    workloadAnalise.required = true;
+                } else {
+                    workloadGroup.style.display = 'none';
+                    workloadAnalise.required = false;
+                }
+            });
 
-        document.getElementById('tipoRetorno').addEventListener('change', function() {
-            var tipo = this.value;
-            var receitaGroup = document.getElementById('receitaGroup');
-            var economiaGroup = document.getElementById('economiaGroup');
-            var receitaInput = document.getElementById('receitaMensal');
-            var economiaInput = document.getElementById('economiaMensal');
-            
-            if (tipo === 'receita') {
-                receitaGroup.style.display = 'block';
-                economiaGroup.style.display = 'none';
-                receitaInput.required = true;
-                economiaInput.required = false;
-            } else if (tipo === 'economia') {
-                receitaGroup.style.display = 'none';
-                economiaGroup.style.display = 'block';
-                receitaInput.required = false;
-                economiaInput.required = true;
-            } else if (tipo === 'misto') {
-                receitaGroup.style.display = 'block';
-                economiaGroup.style.display = 'block';
-                receitaInput.required = true;
-                economiaInput.required = true;
-            } else {
-                receitaGroup.style.display = 'none';
-                economiaGroup.style.display = 'none';
-                receitaInput.required = false;
-                economiaInput.required = false;
-            }
+            document.getElementById('tipoRetorno').addEventListener('change', function() {
+                var tipo = this.value;
+                var receitaGroup = document.getElementById('receitaGroup');
+                var economiaGroup = document.getElementById('economiaGroup');
+                var receitaInput = document.getElementById('receitaMensal');
+                var economiaInput = document.getElementById('economiaMensal');
+                
+                if (tipo === 'receita') {
+                    receitaGroup.style.display = 'block';
+                    economiaGroup.style.display = 'none';
+                    receitaInput.required = true;
+                    economiaInput.required = false;
+                } else if (tipo === 'economia') {
+                    receitaGroup.style.display = 'none';
+                    economiaGroup.style.display = 'block';
+                    receitaInput.required = false;
+                    economiaInput.required = true;
+                } else if (tipo === 'misto') {
+                    receitaGroup.style.display = 'block';
+                    economiaGroup.style.display = 'block';
+                    receitaInput.required = true;
+                    economiaInput.required = true;
+                } else {
+                    receitaGroup.style.display = 'none';
+                    economiaGroup.style.display = 'none';
+                    receitaInput.required = false;
+                    economiaInput.required = false;
+                }
+            });
         });
 
         function adicionarKPI() {
@@ -993,16 +1146,12 @@
         }
 
         function calcularROI() {
-            console.log('=== INICIANDO CÁLCULO ===');
-            
-            // Validar formulário primeiro
             var form = document.getElementById('vagaForm');
             if (!form.checkValidity()) {
                 form.reportValidity();
-                return;
+                return false;
             }
             
-            // Coleta de dados
             var salario = parseFloat(document.getElementById('salario').value) || 0;
             var beneficios = parseFloat(document.getElementById('beneficios').value) || 0;
             var encargos = parseFloat(document.getElementById('encargos').value) || 0;
@@ -1013,28 +1162,13 @@
             var tempoRamp = parseInt(document.getElementById('tempoRamp').value) || 3;
             var produtividadeRamp = parseFloat(document.getElementById('produtividadeRamp').value) || 50;
 
-            console.log('Dados coletados:', {
-                salario: salario,
-                beneficios: beneficios,
-                encargos: encargos,
-                tipoRetorno: tipoRetorno,
-                receitaMensal: receitaMensal,
-                economiaMensal: economiaMensal
-            });
-
-            // Validação básica
-            if (salario <= 0) {
-                alert('Por favor, informe um salário válido.');
-                return;
+            if (salario <= 0 || !tipoRetorno) {
+                alert('Por favor, preencha todos os campos obrigatórios.');
+                return false;
             }
 
-            if (!tipoRetorno) {
-                alert('Por favor, selecione o tipo de retorno.');
-                return;
-            }
-
-            // Cálculos
-            var custoMensal = salario + beneficios + (salario * encargos / 100);
+            var encargosValor = salario * encargos / 100;
+            var custoMensal = salario + beneficios + encargosValor;
             var custoAnual = custoMensal * 12;
             
             var retornoMensal = 0;
@@ -1090,15 +1224,6 @@
 
             var resultadoMensal = retornoMensal - custoMensal;
 
-            console.log('Resultados calculados:', {
-                custoMensal: custoMensal,
-                retornoMensal: retornoMensal,
-                mesesPayback: mesesPayback,
-                roi12: roi12,
-                roi24: roi24
-            });
-
-            // Atualização da UI
             document.getElementById('custoMensal').textContent = formatarMoeda(custoMensal);
             document.getElementById('custoAnual').textContent = formatarMoeda(custoAnual);
             document.getElementById('retornoMensal').textContent = formatarMoeda(retornoMensal);
@@ -1109,20 +1234,144 @@
             document.getElementById('retornoAcumulado').textContent = formatarMoeda(retornoTotal12);
 
             atualizarCoresResultados(resultadoMensal, roi12, roi24);
+            gerarCorrelacaoKPIs();
+            gerarMemoriaCalculo(salario, beneficios, encargos, encargosValor, custoMensal, custoAnual, 
+                                onboarding, retornoMensal, retornoMensalRamp, tempoRamp, produtividadeRamp,
+                                custoTotal12, retornoTotal12, roi12, custoTotal24, retornoTotal24, roi24, mesesPayback);
             gerarResumo(resultadoMensal, mesesPayback, roi12, roi24);
 
-            // Mostrar painel
             document.getElementById('resultsPanel').classList.add('show');
             
-            // Scroll suave
             setTimeout(function() {
                 document.getElementById('resultsPanel').scrollIntoView({ 
                     behavior: 'smooth', 
                     block: 'start' 
                 });
-            }, 100);
+            }, 200);
             
-            console.log('=== CÁLCULO CONCLUÍDO ===');
+            return false;
+        }
+
+        function gerarCorrelacaoKPIs() {
+            var html = '';
+            var kpisAdicionados = 0;
+
+            // TTV
+            var ttvAtual = parseFloat(document.getElementById('ttvAtual').value) || 0;
+            var ttvPrevisao = parseFloat(document.getElementById('ttvPrevisao').value) || 0;
+            if (ttvAtual > 0 || ttvPrevisao > 0) {
+                var ttvVariacao = ttvPrevisao - ttvAtual;
+                var ttvVariacaoPerc = ttvAtual > 0 ? (ttvVariacao / ttvAtual * 100) : 0;
+                html += gerarCardKPI('TTV - Total de Vendas', formatarMoeda(ttvAtual), formatarMoeda(ttvPrevisao), ttvVariacao, ttvVariacaoPerc, 'R$');
+                kpisAdicionados++;
+            }
+
+            // Take Rate
+            var takeRateAtual = parseFloat(document.getElementById('takeRateAtual').value) || 0;
+            var takeRatePrevisao = parseFloat(document.getElementById('takeRatePrevisao').value) || 0;
+            if (takeRateAtual > 0 || takeRatePrevisao > 0) {
+                var takeRateVariacao = takeRatePrevisao - takeRateAtual;
+                var takeRateVariacaoPerc = takeRateAtual > 0 ? (takeRateVariacao / takeRateAtual * 100) : 0;
+                html += gerarCardKPI('Take Rate', takeRateAtual + '%', takeRatePrevisao + '%', takeRateVariacao, takeRateVariacaoPerc, 'p.p.');
+                kpisAdicionados++;
+            }
+
+            // MC I
+            var mc1Atual = parseFloat(document.getElementById('mc1Atual').value) || 0;
+            var mc1Previsao = parseFloat(document.getElementById('mc1Previsao').value) || 0;
+            if (mc1Atual !== 0 || mc1Previsao !== 0) {
+                var mc1Variacao = mc1Previsao - mc1Atual;
+                var mc1VariacaoPerc = mc1Atual !== 0 ? (mc1Variacao / Math.abs(mc1Atual) * 100) : 0;
+                html += gerarCardKPI('Margem de Contribuição I', mc1Atual + '%', mc1Previsao + '%', mc1Variacao, mc1VariacaoPerc, 'p.p.');
+                kpisAdicionados++;
+            }
+
+            // MC II
+            var mc2Atual = parseFloat(document.getElementById('mc2Atual').value) || 0;
+            var mc2Previsao = parseFloat(document.getElementById('mc2Previsao').value) || 0;
+            if (mc2Atual !== 0 || mc2Previsao !== 0) {
+                var mc2Variacao = mc2Previsao - mc2Atual;
+                var mc2VariacaoPerc = mc2Atual !== 0 ? (mc2Variacao / Math.abs(mc2Atual) * 100) : 0;
+                html += gerarCardKPI('Margem de Contribuição II', mc2Atual + '%', mc2Previsao + '%', mc2Variacao, mc2VariacaoPerc, 'p.p.');
+                kpisAdicionados++;
+            }
+
+            if (kpisAdicionados === 0) {
+                html = '<div class="calculo-step">Nenhum KPI estratégico foi preenchido com valores para comparação.</div>';
+            }
+
+            document.getElementById('kpiCorrelation').innerHTML = html;
+        }
+
+        function gerarCardKPI(nome, valorAtual, valorPrevisao, variacao, variacaoPerc, unidade) {
+            var classeVariacao = variacao > 0 ? 'positive' : variacao < 0 ? 'negative' : 'neutral';
+            var simbolo = variacao > 0 ? '+' : '';
+            var seta = variacao > 0 ? '↗' : variacao < 0 ? '↘' : '→';
+            
+            return `
+                <div class="kpi-correlation-card">
+                    <div class="kpi-correlation-name">${nome}</div>
+                    <div class="kpi-values">
+                        <div class="kpi-value-item">
+                            <div class="kpi-value-label">Atual</div>
+                            <div class="kpi-value-number">${valorAtual}</div>
+                        </div>
+                        <div class="kpi-arrow">${seta}</div>
+                        <div class="kpi-value-item">
+                            <div class="kpi-value-label">Previsão</div>
+                            <div class="kpi-value-number">${valorPrevisao}</div>
+                        </div>
+                    </div>
+                    <div class="kpi-variation">
+                        <span class="kpi-variation-badge ${classeVariacao}">
+                            ${simbolo}${variacao.toFixed(2)} ${unidade}
+                        </span>
+                        <span class="kpi-variation-text">
+                            (${simbolo}${variacaoPerc.toFixed(2)}%)
+                        </span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function gerarMemoriaCalculo(salario, beneficios, encargos, encargosValor, custoMensal, custoAnual, 
+                                     onboarding, retornoMensal, retornoMensalRamp, tempoRamp, produtividadeRamp,
+                                     custoTotal12, retornoTotal12, roi12, custoTotal24, retornoTotal24, roi24, mesesPayback) {
+            var html = '';
+            
+            html += '<div class="calculo-step"><strong>1. Custo Mensal Total</strong></div>';
+            html += '<div class="calculo-step">Salário Bruto: ' + formatarMoeda(salario) + '</div>';
+            html += '<div class="calculo-step">+ Benefícios: ' + formatarMoeda(beneficios) + '</div>';
+            html += '<div class="calculo-step">+ Encargos (' + encargos + '%): ' + formatarMoeda(salario) + ' × ' + encargos + '% = ' + formatarMoeda(encargosValor) + '</div>';
+            html += '<div class="calculo-step calculo-result">= Custo Mensal Total: ' + formatarMoeda(custoMensal) + '</div>';
+            
+            html += '<div class="calculo-step" style="margin-top: 1rem;"><strong>2. Custo Anual</strong></div>';
+            html += '<div class="calculo-step">' + formatarMoeda(custoMensal) + ' × 12 meses</div>';
+            html += '<div class="calculo-step calculo-result">= ' + formatarMoeda(custoAnual) + '</div>';
+            
+            html += '<div class="calculo-step" style="margin-top: 1rem;"><strong>3. Retorno Mensal (considerando ramp-up)</strong></div>';
+            html += '<div class="calculo-step">Retorno Pleno: ' + formatarMoeda(retornoMensal) + '</div>';
+            html += '<div class="calculo-step">Período de Adaptação: ' + tempoRamp + ' meses com ' + produtividadeRamp + '% de produtividade</div>';
+            html += '<div class="calculo-step">Retorno durante Ramp-up: ' + formatarMoeda(retornoMensal) + ' × ' + produtividadeRamp + '% = ' + formatarMoeda(retornoMensalRamp) + '</div>';
+            
+            html += '<div class="calculo-step" style="margin-top: 1rem;"><strong>4. ROI em 12 meses</strong></div>';
+            html += '<div class="calculo-step">Custo Total (12m): ' + formatarMoeda(onboarding) + ' (onboarding) + ' + formatarMoeda(custoMensal * 12) + ' (12 × custo mensal) = ' + formatarMoeda(custoTotal12) + '</div>';
+            html += '<div class="calculo-step">Retorno Total (12m): ' + formatarMoeda(retornoTotal12) + '</div>';
+            html += '<div class="calculo-step">Fórmula: ((Retorno - Custo) ÷ Custo) × 100</div>';
+            html += '<div class="calculo-step">((' + formatarMoeda(retornoTotal12) + ' - ' + formatarMoeda(custoTotal12) + ') ÷ ' + formatarMoeda(custoTotal12) + ') × 100</div>';
+            html += '<div class="calculo-step calculo-result">= ROI 12 meses: ' + formatarPercentual(roi12) + '</div>';
+            
+            html += '<div class="calculo-step" style="margin-top: 1rem;"><strong>5. ROI em 24 meses</strong></div>';
+            html += '<div class="calculo-step">Custo Total (24m): ' + formatarMoeda(onboarding) + ' (onboarding) + ' + formatarMoeda(custoMensal * 24) + ' (24 × custo mensal) = ' + formatarMoeda(custoTotal24) + '</div>';
+            html += '<div class="calculo-step">Retorno Total (24m): ' + formatarMoeda(retornoTotal24) + '</div>';
+            html += '<div class="calculo-step">((' + formatarMoeda(retornoTotal24) + ' - ' + formatarMoeda(custoTotal24) + ') ÷ ' + formatarMoeda(custoTotal24) + ') × 100</div>';
+            html += '<div class="calculo-step calculo-result">= ROI 24 meses: ' + formatarPercentual(roi24) + '</div>';
+            
+            html += '<div class="calculo-step" style="margin-top: 1rem;"><strong>6. Payback</strong></div>';
+            html += '<div class="calculo-step">Tempo necessário para o retorno acumulado igualar o custo acumulado</div>';
+            html += '<div class="calculo-step calculo-result">= ' + (mesesPayback > 0 ? mesesPayback + ' meses' : 'Não alcançado em 60 meses') + '</div>';
+            
+            document.getElementById('memoriaCalculo').innerHTML = html;
         }
 
         function formatarMoeda(valor) {

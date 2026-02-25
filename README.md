@@ -1,6 +1,6 @@
 # Sistema de Solicitação de Vagas - Análise de ROI
 
-Sistema web completo para solicitação de novas vagas com análise financeira automatizada de ROI (Return on Investment) e Payback.
+Sistema web completo para solicitação de novas vagas com análise financeira automatizada de ROI (Return on Investment), Payback e correlação com KPIs estratégicos.
 
 ## 🎯 Funcionalidades
 
@@ -20,6 +20,7 @@ Sistema web completo para solicitação de novas vagas com análise financeira a
 - Encargos trabalhistas (%)
 - Custos de onboarding
 - Data prevista de início
+- **Layout otimizado**: Prefixos R$ e sufixos % em caixas separadas (não sobrepõem os números)
 
 ### 📊 Projeção de Retorno
 - Tipo de retorno: Receita, Economia (Saving) ou Misto
@@ -56,7 +57,60 @@ O sistema calcula automaticamente:
 - ✅ **ROI 24 meses** (retorno sobre investimento em 2 anos)
 - ✅ **Retorno Acumulado** (12 meses)
 
-### 📈 Análise de Viabilidade
+## 📈 Correlação de KPIs Estratégicos (NOVO!)
+
+O sistema agora mostra automaticamente a **correlação e impacto** nos KPIs estratégicos:
+
+- **Comparação Visual**: Valor atual → Valor previsto
+- **Variação Absoluta**: Quanto vai aumentar/diminuir
+- **Variação Percentual**: % de mudança
+- **Indicadores Visuais**: Setas (↗ crescimento, ↘ redução) e cores (verde positivo, vermelho negativo)
+- **Cards Profissionais**: Design intuitivo para apresentações
+
+### Exemplo de Correlação:
+```
+TTV - Total de Vendas
+Atual: R$ 1.000.000,00  →  Previsão: R$ 1.300.000,00
++R$ 300.000,00 (+30,00%)
+
+Take Rate
+Atual: 15%  →  Previsão: 18%
++3,00 p.p. (+20,00%)
+```
+
+## 🧮 Memória de Cálculo Detalhada
+
+O relatório apresenta **todas as contas passo a passo**:
+
+### 1. Custo Mensal Total
+```
+Salário Bruto: R$ 8.000,00
++ Benefícios: R$ 1.500,00
++ Encargos (80%): R$ 8.000,00 × 80% = R$ 6.400,00
+= Custo Mensal Total: R$ 15.900,00
+```
+
+### 2. Custo Anual
+```
+R$ 15.900,00 × 12 meses
+= R$ 190.800,00
+```
+
+### 3. ROI em 12 meses
+```
+Custo Total (12m): R$ 5.000,00 (onboarding) + R$ 190.800,00 = R$ 195.800,00
+Retorno Total (12m): R$ 262.500,00
+Fórmula: ((Retorno - Custo) ÷ Custo) × 100
+= ROI 12 meses: 34,07%
+```
+
+### 4. Payback
+```
+Tempo necessário para o retorno acumulado igualar o custo acumulado
+= 8 meses
+```
+
+## 📊 Análise de Viabilidade
 
 O sistema gera automaticamente um **resumo executivo** com:
 - Avaliação da viabilidade financeira
@@ -68,20 +122,21 @@ O sistema gera automaticamente um **resumo executivo** com:
 
 - Design moderno e profissional
 - Totalmente responsivo (funciona em desktop, tablet e mobile)
-- Campos com prefixos R$ e sufixos % visualmente destacados
+- Campos com prefixos R$ e sufixos % em caixas separadas (não sobrepõem)
 - Validação em tempo real
 - Feedback visual imediato
+- Animações suaves
 
 ## 📤 Exportação
 
-- **PDF**: Exportar relatório completo (via impressão do navegador)
+- **PDF**: Exportar relatório completo (via impressão do navegador - Ctrl+P)
 - **JSON**: Exportar todos os dados estruturados para integração com outros sistemas
 
 ## 🚀 Como Usar
 
 ### Hospedagem Local
 
-1. Faça o download do arquivo `sistema-rh-vagas.html` ou `index.html`
+1. Faça o download do arquivo `index.html`
 2. Abra o arquivo em qualquer navegador moderno
 3. Não requer instalação ou servidor
 
@@ -95,17 +150,21 @@ O sistema gera automaticamente um **resumo executivo** com:
 ### Uso do Sistema
 
 1. Preencha todos os campos obrigatórios (marcados com *)
-2. Adicione os KPIs estratégicos com valores atuais e projetados
+2. Preencha os KPIs estratégicos com valores atuais e projetados
 3. Adicione KPIs operacionais adicionais se necessário
 4. Forneça a racionalização financeira detalhada
 5. Clique em "📊 Calcular ROI e Payback"
-6. Analise os resultados no painel de viabilidade financeira
+6. Analise os resultados:
+   - Indicadores financeiros (ROI, Payback, Custos)
+   - **Correlação de KPIs** (valores atuais vs previstos)
+   - Memória de cálculo completa
+   - Resumo executivo
 7. Exporte em PDF ou JSON conforme necessário
 
 ## 🔧 Tecnologias
 
 - HTML5
-- CSS3 (com variáveis CSS)
+- CSS3 (com variáveis CSS e animações)
 - JavaScript puro (sem dependências)
 - Fontes: IBM Plex Sans e JetBrains Mono (via Google Fonts)
 
@@ -125,8 +184,9 @@ O sistema gera automaticamente um **resumo executivo** com:
 - Justificativa financeira para contratações
 - Planejamento orçamentário de RH
 - Documentação de processos seletivos
+- **Demonstração de impacto em KPIs estratégicos**
 
-## 📊 Exemplo de Cálculo
+## 📊 Exemplo de Cálculo Completo
 
 **Entrada:**
 - Salário: R$ 8.000,00
@@ -137,11 +197,17 @@ O sistema gera automaticamente um **resumo executivo** com:
 - Tempo de Ramp-up: 3 meses
 - Produtividade no Ramp-up: 50%
 
+**KPIs Estratégicos:**
+- TTV Atual: R$ 1.000.000,00 → Previsão: R$ 1.300.000,00
+- Take Rate Atual: 15% → Previsão: 18%
+
 **Saída:**
 - Custo Mensal: R$ 15.900,00
-- Payback: ~8 meses
-- ROI 12 meses: +47%
-- ROI 24 meses: +147%
+- Payback: 8 meses
+- ROI 12 meses: +34,07%
+- ROI 24 meses: +45,51%
+- **Impacto TTV: +R$ 300.000,00 (+30%)**
+- **Impacto Take Rate: +3 p.p. (+20%)**
 
 ## 📝 Estrutura de Dados JSON
 
@@ -159,6 +225,14 @@ O sistema gera automaticamente um **resumo executivo** com:
     "takeRate": {
       "atual": "15",
       "previsao": "18"
+    },
+    "margemContribuicaoI": {
+      "atual": "25",
+      "previsao": "30"
+    },
+    "margemContribuicaoII": {
+      "atual": "18",
+      "previsao": "22"
     }
   },
   "diagnostico": {
@@ -170,11 +244,20 @@ O sistema gera automaticamente um **resumo executivo** com:
   "resultados": {
     "custoMensal": "R$ 15.900,00",
     "payback": "8 meses",
-    "roi12": "47,17%",
-    "roi24": "147,17%"
+    "roi12": "34,07%",
+    "roi24": "45,51%"
   }
 }
 ```
+
+## ✨ Novidades da Versão Atual
+
+- ✅ **Correlação automática de KPIs** estratégicos com variação absoluta e percentual
+- ✅ **Layout otimizado** para campos monetários (R$ não sobrepõe mais)
+- ✅ **Memória de cálculo completa** passo a passo
+- ✅ **Cards visuais** para impacto em KPIs
+- ✅ **Validação robusta** com mensagens de erro claras
+- ✅ **Exportação completa** em JSON incluindo KPIs e diagnóstico
 
 ## 🤝 Contribuindo
 
@@ -194,4 +277,7 @@ Para dúvidas ou suporte, entre em contato através das issues do GitHub.
 
 ---
 
-**Desenvolvido com ❤️ para otimizar processos de RH**
+**Desenvolvido com ❤️ para otimizar processos de RH e análise de investimento em talentos**
+
+**Versão:** 2.0  
+**Última atualização:** 2025
